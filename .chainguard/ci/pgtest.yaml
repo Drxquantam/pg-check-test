@@ -1,0 +1,10 @@
+version: 1
+environment:
+  packages: [busybox, postgresql-18-client]
+  services: [postgres]
+checks:
+  pgtest:
+    script: |
+      psql -v ON_ERROR_STOP=1 -c "CREATE TABLE users (id int, name text)"
+      psql -v ON_ERROR_STOP=1 -c "INSERT INTO users VALUES (1, 'dhruv')"
+      psql -v ON_ERROR_STOP=1 -c "SELECT * FROM users"
